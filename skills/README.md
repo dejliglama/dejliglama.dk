@@ -1,7 +1,7 @@
 # Local agent skills
 
-Skills that run on your own machine, in Claude Code or Claude Desktop, next to the
-signed-in HEY CLI. They are not part of the website and are never deployed.
+Skills that run on your own machine, next to the signed-in HEY CLI. They are not part of
+the website and are never deployed.
 
 ## hey-reply
 
@@ -9,40 +9,75 @@ Drafts email replies in your voice, in Danish or English. It reads the whole thr
 looks at how you have written to that person before, and hands back a draft body with
 anything it had to guess left in square brackets.
 
-### Install
+## Reaching it from your phone
 
-```bash
-mkdir -p ~/.claude/skills
-ln -s "$(pwd)/skills/hey-reply" ~/.claude/skills/hey-reply
+Use **Dispatch**, the research preview in Claude Cowork that turns your phone into a
+remote control for Claude on your PC. You message Claude from the mobile app, and it runs
+on the PC, where the HEY CLI is signed in and this skill is installed.
+
+That is the whole answer. No public server, no tunnel, no OAuth, nothing exposed to the
+internet, because your phone never talks to your mail. It talks to Claude on your PC, and
+Claude does the work locally.
+
+The one requirement: **the PC has to be awake with Claude Desktop running.** Dispatch is a
+remote control, not cloud computing. If the machine sleeps, Dispatch stops.
+
+Setup is a QR code scan in Claude Desktop, under Cowork, Dispatch. Available on Pro.
+
+## Install on Windows
+
+### 1. The HEY CLI
+
+```powershell
+irm https://hey.com/install-cli.ps1 | iex
+hey                                  # browser sign-in
 ```
 
-A symlink means editing the file in this repo updates the installed skill, so your
-tuning stays in version control. Copy the directory instead if you would rather it not
-change under you.
+### 2. This skill
 
-For Claude Desktop, put it in the shared agent skills directory instead:
+Claude Desktop and Claude Code keep skills in different places and do not sync, so it
+depends which one you are driving.
 
-```bash
-mkdir -p ~/.agents/skills
-ln -s "$(pwd)/skills/hey-reply" ~/.agents/skills/hey-reply
+For **Claude Desktop and Cowork**, which is what Dispatch runs on, install the packaged
+`hey-reply.skill` file through the app's own skills interface. That is the supported path,
+and it puts the skill where Cowork looks for it.
+
+For **Claude Code**, copy the folder:
+
+```powershell
+mkdir "$env:USERPROFILE\.claude\skills" -Force
+Copy-Item -Recurse skills\hey-reply "$env:USERPROFILE\.claude\skills\"
 ```
 
-### It needs the HEY tools to be useful
+`SKILL.md` has to sit at the root of the `hey-reply` folder, not nested one deeper.
 
-The skill knows how you write. It does not, by itself, know how to read your mail.
-Connect the HEY CLI first so the agent has the tools:
+### 3. The HEY tools
 
-```bash
-hey setup claude                 # installs HEY's own skill and plugin
-claude mcp add hey -- hey mcp    # or point Claude Desktop at `hey mcp`
+The skill knows how you write. It does not, by itself, know how to read your mail. Connect
+the CLI so the agent has tools:
+
+```powershell
+hey setup claude
+claude mcp add hey -- hey mcp
 ```
 
-Both run locally against the credentials in your keychain. Nothing goes to a server.
+For Claude Desktop, add `hey mcp` as a local MCP server in
+`%APPDATA%\Claude\claude_desktop_config.json`.
 
-### Tune it
+## Tune it
 
 The bottom of `hey-reply/SKILL.md` has two sections worth filling in:
 
 - **Standing preferences** for the things you answer the same way every time.
 - **Voice samples**, where three to five of your actual sent replies do more good than
   every rule above them.
+
+Editing the file in this repo does not update an installed copy on Windows, since it was
+copied rather than linked. Re-copy, or re-install the packaged skill, after you edit.
+
+## What this replaces
+
+`hey-bridge/` and the console at `hey.dejliglama.dk` were built before Dispatch was on the
+table. They still work, and the bridge is a reasonable fallback if you ever want a
+purpose-built mail interface in a browser. For getting at your mail from a phone, Dispatch
+plus this skill is simpler and exposes nothing.

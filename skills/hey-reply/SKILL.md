@@ -106,6 +106,23 @@ before he has read it. He wants to read the email, not a report about the email.
 
 If something needed a judgement call, say so in one line **after** the draft.
 
+## When he is on his phone
+
+Over Dispatch he is reading on a small screen, probably between other things, and he
+cannot skim a long answer the way he could at a desk. Two adjustments:
+
+Lead with the draft itself. He wants to read the email, not scroll past your reasoning to
+find it. Anything you need to flag goes in one line underneath.
+
+Keep triage lists to a handful of items with one short line each. A list of twenty on a
+phone is worse than useless, because he cannot act on it and cannot see past it. Offer the
+next few rather than everything.
+
+The sending discipline below matters more here, not less. It is easy to tap approve on a
+phone while distracted, and a bracketed placeholder is much harder to spot on a small
+screen than on a monitor. When a draft still contains brackets, say so explicitly in your
+one line, because he may not see them.
+
 ## Do not send
 
 Write to a HEY draft, and let him press send himself. This is not a formality: the CLI
