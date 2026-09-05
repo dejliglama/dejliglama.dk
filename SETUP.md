@@ -96,6 +96,43 @@ The site uses two external services that work out of the box without additional 
 
 ---
 
+## 6. The HEY Console (hey.dejliglama.dk)
+
+`hey.dejliglama.dk` serves a personal mail console that reads your HEY mail and
+drafts replies with Claude. It is the same Vercel project and the same bundle as
+the portfolio: the hostname decides which app the root path renders, and `/hey`
+always reaches the console.
+
+**HEY has no IMAP, no POP, and no public REST API.** The only sanctioned
+programmatic access is the `hey` CLI, which signs in through your browser and
+keeps its credentials on your own machine. A page served from Vercel therefore
+cannot read your mail, by design.
+
+So the console is split in two:
+
+| Half | Runs on | Holds |
+|------|---------|-------|
+| The console UI | Vercel, at `hey.dejliglama.dk` | Nothing. Static files. |
+| `hey-bridge/` | Your own machine | HEY credentials, the Anthropic key, your mail |
+
+The browser talks to the bridge over loopback. No mail and no key ever reaches
+a server. See `hey-bridge/README.md` for how to run it.
+
+### Adding the subdomain in Vercel
+
+1. Project settings, Domains, add `hey.dejliglama.dk`.
+2. Add the CNAME record Vercel gives you at your DNS provider.
+3. Nothing else. The existing rewrite in `vercel.json` already sends every
+   non-API path to `index.html`.
+
+### Sending is off by default
+
+The bridge turns every reply into a HEY draft unless it is started with
+`HEY_BRIDGE_ALLOW_SEND=1`. Leave it off and nothing can be delivered without
+you opening HEY and pressing send yourself.
+
+---
+
 ## Port Configuration
 
 By default the server listens on port **5000**. To change this, set the `PORT` environment variable:
@@ -110,6 +147,8 @@ PORT=8080
 
 ```
 ├── client/          # React frontend (Vite + TypeScript)
+│   └── src/hey/     # HEY console served at hey.dejliglama.dk
+├── hey-bridge/      # Local server bridging the HEY CLI to the console
 ├── server/          # Express backend
 ├── shared/          # Shared types and database schema
 ├── attached_assets/ # Static image assets
