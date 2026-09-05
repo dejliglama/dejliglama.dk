@@ -48,6 +48,64 @@ remote control, not cloud computing. If the machine sleeps, Dispatch stops.
 
 Setup is a QR code scan in Claude Desktop, under Cowork, Dispatch. Available on Pro.
 
+## First run, at the PC
+
+Everything below needs the machine where the HEY CLI signs in, so this is the part that
+waits until you are home. Work down in order and stop at the first thing that misbehaves.
+
+**1. Install and sign in to the CLI.**
+
+```powershell
+irm https://hey.com/install-cli.ps1 | iex
+hey
+hey doctor
+```
+
+`hey doctor` diagnoses the install. Do not continue until it is clean.
+
+**2. Check the CLI on its own, before any AI is involved.**
+
+```powershell
+hey box view imbox
+hey screener list --count
+```
+
+If these look right, the foundation is sound. If they do not, nothing above them will
+work, and the problem is the CLI rather than the skill.
+
+**3. Connect the tools and install the skill.** Add `hey mcp` as a local MCP server in
+`%APPDATA%\Claude\claude_desktop_config.json`, then install `hey-reply.skill` through
+Claude Desktop's skills interface. Restart Claude Desktop.
+
+**4. Verify the mapping before trusting anything.** Ask Claude at the desk, not on the
+phone: *"list what is in my Imbox"*. Compare it against the HEY app on screen.
+
+This is the check that matters most. The skill reads the CLI's JSON by shape rather than
+by field name, so the first listing is where a mismatch would show up. If a sender,
+subject or date column looks wrong or empty, say so and it is a small fix. Do not skip
+ahead while this is off.
+
+**5. Try one sweep, read-only.** Ask for a sweep and approve nothing. Read what it
+proposes and check the reasoning against what you would have done. This costs you one
+conversation and tells you whether the rules are pitched right.
+
+**6. Try one draft.** Pick a thread with real history and ask for a reply. The test is
+whether it sounds like you, not whether it is correct. If it does not, the fix is voice
+samples rather than more rules.
+
+**7. Only then, pair Dispatch.** Claude Desktop, Cowork, Dispatch, scan the QR code.
+Everything is already working locally at that point, so if the phone misbehaves you know
+it is Dispatch and not the setup.
+
+**8. Fill in the two sections.** Voice samples at the bottom of `SKILL.md`, and your first
+real rules in `%USERPROFILE%\.hey-reply\rules.md`. Leave the Auto section empty until a
+few sweeps have shown you what you always approve anyway.
+
+### What is worth reporting back
+
+The mapping in step 4, whether the draft in step 6 sounded like you, and anything the
+sweep proposed that made you wince. Those three shape the next revision.
+
 ## Install on Windows
 
 ### 1. The HEY CLI
