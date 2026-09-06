@@ -26,12 +26,25 @@ Spam, trash and Screener decisions always need your nod, however clear a rule lo
 because denying a sender is close to unrecoverable and marking a real correspondent as
 spam trains the filter against someone you need to hear from.
 
-### One honest limitation
+### Running it on a schedule
 
-Dispatch is pull, not push. It cannot watch your mail and interrupt you. You start a
-sweep by asking, in whatever words you like, and it works from there. "Continually" in
-practice means whenever you pick up your phone and ask, not a notification arriving on
-its own.
+Cowork scheduled tasks can run a sweep on a cadence rather than waiting for you to ask.
+The options are manual, hourly, daily, weekday and weekly, so hourly is as continuous as
+this gets.
+
+Because the sweep needs the local CLI, it only runs while the machine is awake with Claude
+Desktop open. A task that was due while the machine slept is skipped and runs on the next
+wake, and you get a notification saying so.
+
+**Unattended runs are read-only.** Nobody is there to approve anything, so a scheduled
+sweep sorts the mail, applies only rules from the Auto section, and writes a digest. It
+takes no action needing a nod, sends nothing, and does not add rules to the Learned
+section, since a rule only counts once you have agreed to it. Proposals wait for you.
+
+Set it up in this order, which is also the documented way: run one sweep by hand in
+Cowork, check the output is what you want, then type `/schedule` to turn that exact
+process into the recurring one. Scheduling something you have not watched run once is how
+you end up with an hourly task doing the wrong thing.
 
 ## Reaching it from your phone
 

@@ -78,6 +78,25 @@ there is no listing that gets those senders back.
 When a rule seems to authorise something in the always-ask group, that is a sign the rule
 was written too broadly. Say so, and propose tightening it.
 
+## When nobody is watching
+
+A scheduled sweep runs with no one there to approve anything. That removes the check that
+every proposal in this skill depends on, so an unattended run is read-only.
+
+On a scheduled run: sort the mail, apply only rules from the Auto section, and write the
+result as a digest he will read later. Take no action that would need a nod. Draft no
+replies unless a rule in the Replies section explicitly authorises drafting for that kind
+of message, and even then write to a HEY draft and never send.
+
+Do not append anything to the Learned section on an unattended run. A rule only becomes a
+rule when he agrees to it, and there was no one there to agree.
+
+Hold the proposals. When he next picks up the thread, lead with what is waiting for a
+decision rather than replaying everything the run saw.
+
+The digest is for a phone screen: counts first, then the few things that need him, then
+nothing else.
+
 ## Learning a rule
 
 The rule file is the whole point of this being an assistant rather than a tool. Every
