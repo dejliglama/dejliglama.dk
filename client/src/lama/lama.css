@@ -157,8 +157,8 @@
   scrollbar-width: none; /* scrolls, but shows no bar */
   -ms-overflow-style: none;
   /* soft fade at the top so older lines melt away */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5em);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 2.5em);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.2em);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1.2em);
 }
 /* Keep short conversations sitting at the bottom, next to the wave. */
 .lama-past > div {
@@ -166,7 +166,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: 2.5em;
+  padding-top: 1.2em;
   box-sizing: border-box;
 }
 .lama-past:focus {

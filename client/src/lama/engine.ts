@@ -37,7 +37,7 @@ export const RIDE_TOP = 1.6 + MID; // em, where the ridden line sits
 export const WAVE_HEIGHT = ROWS + 1.6; // em
 
 const COLOR = {
-  muted: "#8f8f8f",
+  muted: "#b4b4b4",
   q: "#d0d0d0",
   ride: "#f3f3f4",
   dot: "#f1592a",
@@ -590,13 +590,13 @@ export class LamaEngine {
     }
     this.els.ride.innerHTML = ride;
 
-    // The whole conversation, scrollable; the newest lines are brightest.
-    const fade = [0.45, 0.6, 0.75, 0.88, 1];
+    // The whole conversation, scrollable and fully readable. Only lines from
+    // well back in the conversation are dimmed a little.
     const past = this.hist
       .concat(cur)
       .map((p, i, a) => {
-        const k = i - (a.length - 5);
-        return `<div style="color:${p.c};opacity:${k < 0 ? 0.4 : fade[k]}">${esc(p.t)}</div>`;
+        const age = a.length - 1 - i;
+        return `<div style="color:${p.c};opacity:${age < 30 ? 1 : 0.75}">${esc(p.t)}</div>`;
       })
       .join("");
     if (past !== this.lastPast) {
