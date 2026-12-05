@@ -2,8 +2,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync } from "fs";
 import path from "path";
 import type { IncomingMessage, ServerResponse } from "http";
-import { fetchAllPosts } from "./forecast";
-import { rateLimited, readSession, writeSession } from "./session";
+import { fetchAllPosts } from "./forecast.js";
+import { rateLimited, readSession, writeSession } from "./session.js";
 
 // The first five answers in a session come from Opus, the rest from Haiku.
 const OPUS = "claude-opus-5-5";

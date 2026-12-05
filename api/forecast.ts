@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { fetchForecastPosts } from "../server/forecast";
+import { fetchForecastPosts } from "../server/forecast.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {

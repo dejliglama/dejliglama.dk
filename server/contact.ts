@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "http";
-import { rateLimited, readSession, writeSession } from "./session";
+import { rateLimited, readSession, writeSession } from "./session.js";
 
 // Sends Kåre the visitor's name, e-mail and optional message through Resend.
 // Nothing else from the conversation is sent, and none of it goes to Claude.
