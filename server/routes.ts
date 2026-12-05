@@ -1,8 +1,23 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { fetchForecastPosts } from "./forecast";
+import { handleChat } from "./chat";
+import { handleContact } from "./contact";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  app.post("/api/chat", (req, res) => {
+    handleChat(req, res).catch((error) => {
+      console.error("chat route failed:", error);
+      if (!res.headersSent) res.status(500).json({ error: "internal" });
+    });
+  });
+
+  app.post("/api/contact", (req, res) => {
+    handleContact(req, res).catch(() => {
+      if (!res.headersSent) res.status(500).json({ ok: false });
+    });
+  });
+
   app.get("/api/forecast", async (req, res) => {
     try {
       const posts = await fetchForecastPosts();
