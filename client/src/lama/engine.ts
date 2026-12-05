@@ -238,7 +238,7 @@ export class LamaEngine {
   }
 
   private trimHist() {
-    if (this.hist.length > 40) this.hist.splice(0, this.hist.length - 40);
+    if (this.hist.length > 300) this.hist.splice(0, this.hist.length - 300);
   }
 
   private begin(raw: string, mood: Mood, streamDone: boolean, onDone?: () => void) {
@@ -590,15 +590,21 @@ export class LamaEngine {
     }
     this.els.ride.innerHTML = ride;
 
-    const fade = [0.3, 0.5, 0.7, 0.85, 1];
+    // The whole conversation, scrollable; the newest lines are brightest.
+    const fade = [0.45, 0.6, 0.75, 0.88, 1];
     const past = this.hist
       .concat(cur)
-      .slice(-5)
-      .map((p, i, a) => `<div style="color:${p.c};opacity:${fade[5 - a.length + i]}">${esc(p.t)}</div>`)
+      .map((p, i, a) => {
+        const k = i - (a.length - 5);
+        return `<div style="color:${p.c};opacity:${k < 0 ? 0.4 : fade[k]}">${esc(p.t)}</div>`;
+      })
       .join("");
     if (past !== this.lastPast) {
+      const box = this.els.past;
+      const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
       this.els.pastInner.innerHTML = past;
       this.lastPast = past;
+      if (atBottom) box.scrollTop = box.scrollHeight;
     }
     this.els.pastInner.style.transform = `translateY(${(-1.45 * E).toFixed(2)}em)`;
   }
