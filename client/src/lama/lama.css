@@ -2,8 +2,9 @@
 
 .lama {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
   box-sizing: border-box;
   background: #000;
   color: #f3f3f4;
@@ -145,14 +146,38 @@
 .lama-past {
   width: 100%;
   max-width: 760px;
-  height: 7.25em;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  /* fills whatever height is left, so the wave sits at the bottom */
+  flex: 1 1 0;
+  min-height: 7.25em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   font-size: clamp(12px, 3.2vw, 14px);
   line-height: 1.45;
   text-align: center;
+  scrollbar-width: none; /* scrolls, but shows no bar */
+  -ms-overflow-style: none;
+  /* soft fade at the top so older lines melt away */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5em);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 2.5em);
+}
+/* Keep short conversations sitting at the bottom, next to the wave. */
+.lama-past > div {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 2.5em;
+  box-sizing: border-box;
+}
+.lama-past:focus {
+  outline: none;
+}
+.lama-past:focus-visible {
+  outline: 1px solid #3a3a3a;
+  outline-offset: 4px;
+}
+.lama-past::-webkit-scrollbar {
+  display: none;
 }
 
 .lama-wave {
@@ -191,8 +216,11 @@
   width: 1ch;
 }
 
+.lama-wave {
+  flex: none;
+}
 .lama-foot {
-  margin: auto 0 0;
+  margin: 0;
   font-size: 12px;
   color: #8f8f8f;
   text-align: center;

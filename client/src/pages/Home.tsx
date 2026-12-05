@@ -106,6 +106,7 @@ export default function Home() {
   const engine = useRef<LamaEngine | null>(null);
 
   const [q, setQ] = useState("");
+  const [started, setStarted] = useState(false); // hides the suggestion chips once talking
   const [voice, setVoice] = useState(false);
   const [mode, setModeState] = useState<Mode>("chat");
   const modeRef = useRef<Mode>("chat");
@@ -246,6 +247,7 @@ export default function Home() {
     if (m === "sending") return;
     if (!text && m !== "message") return;
     setQ("");
+    setStarted(true);
 
     if (m === "chat") return void askClaude(text);
 
@@ -365,7 +367,7 @@ export default function Home() {
         />
       </div>
 
-      <div className="lama-chips" hidden={mode !== "chat"}>
+      <div className="lama-chips" hidden={mode !== "chat" || started}>
         {T.chips.map((c) => (
           <button key={c} type="button" className="lama-btn" onClick={() => submit(c)}>
             {c}
@@ -373,7 +375,13 @@ export default function Home() {
         ))}
       </div>
 
-      <div ref={pastRef} className="lama-past">
+      <div
+        ref={pastRef}
+        className="lama-past"
+        tabIndex={0}
+        role="log"
+        aria-label={LANG === "da" ? "Samtalen" : "The conversation"}
+      >
         <div ref={pastInnerRef} />
       </div>
 
