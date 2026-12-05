@@ -203,7 +203,10 @@ export default function Home() {
     if (ctrl.signal.aborted) return;
     history.current.push({ role: "assistant", content: acc.trim() || "…" });
     answers.current += 1;
-    e.end(() => maybeOffer(wantsContact));
+    // If the bot itself invited the visitor to leave their details, start the
+    // contact flow, so a name typed next goes to Resend and not to Claude.
+    const botOffered = /navn og (din )?e-?mail|name and (your )?e-?mail/i.test(acc);
+    e.end(() => maybeOffer(wantsContact || botOffered));
   }
 
   async function sendContact() {
